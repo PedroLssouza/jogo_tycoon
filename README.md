@@ -253,5 +253,5 @@ npm run build
 
 ## 📄 Licença & Autoria
 
-Desenvolvido por **[Pedro Luís dos Santos Souza](https://github.com/PedroLssouza)**.  
+Desenvolvido por **[Pedro Luís dos Santos Souza](https://github.com/PedroLssouza)**, **[Albert Dumont Silva Freitas](https://github.com/AlbertFreitas)**, **[João Lucas Silva da Silva](https://github.com/joaolucassilvadev)**   
 Distribuído sob a licença MIT. Consulte o arquivo `LICENSE` para mais detalhes.
