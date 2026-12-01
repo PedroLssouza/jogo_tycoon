@@ -6,6 +6,16 @@ const FIRST_NAMES = [
   'Laura','Matheus','Natália','Olavo','Paula','Rafael','Sabrina','Thiago','Valentina','Wallace',
   'Yasmin','Arthur','Breno','Camila','Daniel','Eduardo','Fernanda','Gustavo','Hugo','Isabela'
 ]
+const FEMALE_NAMES = new Set([
+  'Ana','Carla','Eduarda','Helena','Juliana','Laura','Natália','Paula','Sabrina','Valentina',
+  'Yasmin','Camila','Fernanda','Isabela'
+])
+
+/** Define o desenho da personagem a partir do nome sorteado em FIRST_NAMES. */
+export function isWoman(name: string): boolean {
+  return FEMALE_NAMES.has(name.split(' ')[0])
+}
+
 const LAST_NAMES = [
   'Silva','Santos','Oliveira','Souza','Lima','Pereira','Costa','Almeida','Nascimento','Araújo',
   'Ferreira','Gomes','Ribeiro','Alves','Carvalho','Teixeira','Mendes','Barbosa','Rocha','Dias',
@@ -25,7 +35,7 @@ function pickName(): string {
   return `${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`
 }
 
-function baseStatsFor(role: Role, exp: number) {
+function baseStatsFor(exp: number) {
   const base: Record<number, { productivity: number; speed: number; quality: number }> = {
     0: { productivity: 40, speed: 35, quality: 45 },
     1: { productivity: 55, speed: 50, quality: 60 },
@@ -53,7 +63,7 @@ export function createEmployee(role: Role, experience = 0, salaryMul = 1): Emplo
     pm: 5000,
     devops: 4200,
   }
-  const stats = baseStatsFor(role, experience)
+  const stats = baseStatsFor(experience)
   return {
     id: uid(),
     name: pickName(),
